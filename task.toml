@@ -1,0 +1,32 @@
+artifacts = ["/app/report.json"]
+
+[task]
+name = "dynamo/log-report"
+description = "Parse an Apache-style access log into a small JSON summary report."
+
+[metadata]
+category = "data_processing_and_etl"
+subcategory = "text_processing"
+task_objective = ["transform", "generate"]
+artifact_type = ["text_or_log_file", "generated_output_artifact"]
+expert_time_estimate_hours = 0.3
+model_tested = "GPT-5.4"
+agent_tested = "Terminus-2"
+difficulty_explanation = "Straightforward log parsing: iterate lines, count entries, collect unique client IPs, and tally request paths. No tricky edge cases in the fixed input."
+solution_explanation = "Read /app/access.log, count total lines as total_requests, collect the first whitespace field of each line into a set for unique_ips, extract the request path from the quoted request and tally with a Counter to find top_path, then write the three keys to /app/report.json as JSON."
+verification_explanation = "pytest parses /app/report.json and asserts total_requests == 6, unique_ips == 3, and top_path == \"/index.html\" against the fixed access.log; a no-op agent produces no report and fails."
+
+[verifier]
+timeout_sec = 120.0
+
+[agent]
+timeout_sec = 120.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+allow_internet = true
+mcp_servers = []

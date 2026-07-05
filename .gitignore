@@ -1,0 +1,5 @@
+jobs/
+before_*.log
+*.bak
+__pycache__/
+.pytest_cache/
